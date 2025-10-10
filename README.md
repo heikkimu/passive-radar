@@ -66,21 +66,4 @@ These circles intersect, usually at two points. The intersection closer to senso
 Caveats:
 If the sound source is outside the sensor array, accuracy will be reduced.
 
-<svg width="600" height="490" viewBox="0 0 600 400">
-    <!-- Sensors -->
-    <circle cx="100" cy="100" r="10" fill="#3498db" />
-    <text x="120" y="100" font-size="14" fill="#fff">Sensor 1 (t₀)</text>
-    <circle cx="400" cy="200" r="10" fill="#e74c3c" />
-    <text x="420" y="195" font-size="14" fill="#fff">Sensor 2 (t₁)</text>
-    <circle cx="300" cy="320" r="10" fill="#2ecc71" />
-    <text x="320" y="315" font-size="14" fill="#fff">Sensor 3 (t₂)</text>
-    <!-- Circles with same radius -->
-    <circle cx="400" cy="200" r="120" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/>
-    <circle cx="300" cy="320" r="120" fill="none" stroke="#2ecc71" stroke-width="2" stroke-dasharray="6,4"/>
-    <!-- Intersections -->
-    <circle cx="280" cy="203" r="7" fill="red" />
-    <circle cx="420" cy="318" r="7" fill="#f1c40f" />
-    <!-- Closest intersection to Sensor 1 -->
-    <line x1="100" y1="100" x2="280" y2="203" stroke="#34495e" stroke-width="2" stroke-dasharray="4,2"/>
-    <text x="280" y="223" font-size="12" fill="#fff">Sound source</text>
-</svg>
+![Sound location estimation](./docs/sound_locator.svg)
