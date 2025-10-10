@@ -1,5 +1,5 @@
 # Passive Radar
-
+[![codecov](https://codecov.io/github/heikkimu/passive-radar/branch/master/graph/badge.svg?token=1AHFXPLVOV)](https://codecov.io/github/heikkimu/passive-radar)
 ## Overview
 
 Passive radar uses an array of 3 or more microphones to locate sound sources. This can help track moving targets in your yard and automate devices such as lights or cameras.
