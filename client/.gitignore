@@ -32,6 +32,6 @@ audio_samples_*.wav
 
 # Environment files (keep .env.example if you have one)
 .env
-
+coverage.out
 # Dependencies
 vendor/

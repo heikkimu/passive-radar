@@ -22,7 +22,7 @@ test:
 
 # Run tests with coverage
 coverage:
-	go test ./... -cover
+	go test ./... -cover -coverprofile=./coverage.out
 
 # Clean generated files
 clean:
