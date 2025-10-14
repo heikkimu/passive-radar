@@ -1,0 +1,2 @@
+RMQ_CONNECTION_STRING=amqp://heikki:heikki@localhost:5672/
+LOCATION=1,1

@@ -1,0 +1,37 @@
+# Binaries
+client
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Coverage files
+*.out
+*.prof
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated audio files
+audio_samples_*.wav
+*.raw
+
+# Logs
+*.log
+
+# Environment files (keep .env.example if you have one)
+.env
+coverage.out
+# Dependencies
+vendor/
