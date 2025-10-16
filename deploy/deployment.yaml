@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq-admin
+type: Opaque
+stringData:
+  username: heikki
+  password: heikki
+---
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: my-rabbit
+spec:
+  replicas: 3
+  rabbitmq:
+    additionalConfig: |
+      default_user_tags.administrator = true
+  service:
+    type: NodePort
+  override:
+    statefulSet:
+      spec:
+        template:
+          spec:
+            containers:
+              - name: rabbitmq
+                env:
+                  - name: RABBITMQ_DEFAULT_USER
+                    valueFrom:
+                      secretKeyRef:
+                        name: rabbitmq-admin
+                        key: username
+                  - name: RABBITMQ_DEFAULT_PASS
+                    valueFrom:
+                      secretKeyRef:
+                        name: rabbitmq-admin
+                        key: password
+    service:
+      spec:
+        ports:
+          - name: amqp
+            port: 5672
+            protocol: TCP
+            targetPort: 5672
+            nodePort: 31672
+          - name: management
+            port: 15672
+            protocol: TCP
+            targetPort: 15672
+            nodePort: 30080
