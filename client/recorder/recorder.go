@@ -181,16 +181,16 @@ func (r *AudioRecorder) shouldPublish(samples []float32, threshold int) bool {
 
 // FuncPublisher wraps a function to implement the Publisher interface
 type FuncPublisher struct {
-	publishFunc func([]float32, string)
+	publishFunc func([]float32)
 }
 
 func (f *FuncPublisher) Publish(samples []float32) error {
-	f.publishFunc(samples, "")
+	f.publishFunc(samples)
 	return nil
 }
 
 // NewFuncPublisher creates a new FuncPublisher with the given function
-func NewFuncPublisher(publishFunc func([]float32, string)) *FuncPublisher {
+func NewFuncPublisher(publishFunc func([]float32)) *FuncPublisher {
 	return &FuncPublisher{publishFunc: publishFunc}
 }
 
